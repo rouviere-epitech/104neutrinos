@@ -45,8 +45,8 @@ def calc_data(data:list):
 
 def display_result(data:list):
     print("    Number of value:\t", data[0])
-    print("    Arithmetic mean:\t", "%.2f" % (data[1]))
     print("    Standard deviation:\t", "%.2f" % (data[4]))
+    print("    Arithmetic mean:\t", "%.2f" % (data[1]))
     print("    Root mean square:\t", "%.2f" % (data[2]))
     print("    Harmonic mean:\t", "%.2f" % (data[3]))
     print()
