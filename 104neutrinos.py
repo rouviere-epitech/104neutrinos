@@ -16,17 +16,30 @@ def get_data(tab:list):
         sd = int(tab[4])
     except:
         exit(84)
-    data = [n, a, h, sd, 0]
+    data = [n, a, h, sd, 0, n * (sd ** 2 + a ** 2), a]
+    return data
+
+def deviation(data:list, new_nbr:int):
+    variance = (data[5] / data[0]) - (data[1] ** 2)
+    if variance < 0:
+        variance = 0
+    data[3] = math.sqrt(variance)
     return data
 
 def root_mean(data:list, new_nbr:int):
-    return data
+    data[5] += new_nbr ** 2
+    return data 
 
 def harmonic_mean(data:list, new_nbr:int):
+    data[2] = data[0] / ( ( (data[0] - 1 ) / data[2] ) + ( 1 / new_nbr ) )
     return data
 
 def arithmetic_mean(data:list, new_nbr:int):
     data[0] = data[0] + 1
+    if data[0] == 0:
+        exit(84)
+    data[6] = data[1]
+    data[4] = data[1]
     data[1] = ( ( data[1] *  (data[0] - 1) ) + new_nbr) / data[0]
     return data
 
@@ -41,14 +54,15 @@ def calc_data(data:list):
     data = arithmetic_mean(data, new_nbr)
     data = root_mean(data, new_nbr)
     data = harmonic_mean(data, new_nbr)
+    data = deviation(data, new_nbr)
     return data
 
 def display_result(data:list):
     print("    Number of value:\t", data[0])
-    print("    Standard deviation:\t", "%.2f" % (data[4]))
+    print("    Standard deviation:\t", "%.2f" % (data[3]))
     print("    Arithmetic mean:\t", "%.2f" % (data[1]))
-    print("    Root mean square:\t", "%.2f" % (data[2]))
-    print("    Harmonic mean:\t", "%.2f" % (data[3]))
+    print("    Root mean square:\t", "%.2f" % (math.sqrt(data[5] / data[0])))
+    print("    Harmonic mean:\t", "%.2f" % (data[2]))
     print()
 
 def main(tab:list):
